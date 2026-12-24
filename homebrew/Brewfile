@@ -4,6 +4,8 @@ tap "superradcompany/tap"
 brew "bat"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
+# Perl lib for reading and writing EXIF metadata
+brew "exiftool"
 # Modern, maintained replacement for ls
 brew "eza"
 # Play, record, convert, and stream select audio and video codecs

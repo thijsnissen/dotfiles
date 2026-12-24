@@ -19,5 +19,5 @@ RUN source "${HOME}/.nvm/nvm.sh"; \
 ENV JAVA_HOME=/root/.sdkman/candidates/java/current
 ENV WEB_BROWSE_BROWSER_BIN=/usr/bin/chromium
 
-ADD https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/scripts/msb-trust/msb-trust.sh \
-    /usr/local/bin/msb-trust.sh
+# https://raw.githubusercontent.com/superradcompany/microsandbox/v0.8.7/scripts/msb-trust/msb-trust.sh
+COPY microsandbox/msb-trust.sh /usr/local/bin/msb-trust.sh

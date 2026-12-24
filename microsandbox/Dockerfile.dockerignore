@@ -5,3 +5,4 @@
 !bin/steps/nvm
 !sdkman/candidates
 !nvm/versions
+!microsandbox/msb-trust.sh

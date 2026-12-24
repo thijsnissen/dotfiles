@@ -47,14 +47,11 @@ patches:
 scripts:
   attach: |
     set -e
-    if [[ ! -f "$HOME/.msb-trust-ready" ]]; then
-      sh /usr/local/bin/msb-trust.sh chrome
-      for jdk in "$HOME"/.sdkman/candidates/java/*(N); do
-        [[ ! -L "$jdk" && -x "$jdk/bin/keytool" ]] || continue
-        JAVA_HOME="$jdk" sh /usr/local/bin/msb-trust.sh java
-      done
-      touch "$HOME/.msb-trust-ready"
-    fi
+    sh /usr/local/bin/msb-trust.sh chrome
+    for jdk in "$HOME"/.sdkman/candidates/java/*(N); do
+      [[ ! -L "$jdk" && -x "$jdk/bin/keytool" ]] || continue
+      JAVA_HOME="$jdk" sh /usr/local/bin/msb-trust.sh java
+    done
     exec zsh -l
 
 network:
