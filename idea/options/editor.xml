@@ -1,0 +1,13 @@
+<application>
+  <component name="CodeVisionSettings">
+    <option name="defaultPosition" value="Right" />
+    <option name="disabledCodeVisionProviderIds">
+      <set>
+        <option value="vcs.code.vision" />
+      </set>
+    </option>
+  </component>
+  <component name="ScalaCodeFoldingSettings">
+    <option name="collapseDefinitionWithAssignmentBodies" value="true" />
+  </component>
+</application>

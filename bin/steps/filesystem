@@ -1,0 +1,11 @@
+# Filesystem
+
+load() {
+  step "Create dev directory."
+  mkdir -p "${HOME}/dev"
+  success "Create dev directory."
+
+  step "Load macOS defaults."
+  source "${ROOT}/macos/defaults"
+  success "Load macOS defaults."
+}

@@ -1,0 +1,30 @@
+{
+  "providers": {
+    "omlx": {
+      "baseUrl": "<set-via-omlx-baseurl-extension>",
+      "api": "openai-completions",
+      "apiKey": "omlx",
+      "models": [
+        {
+          "id": "mlx-community--Qwen3.8-27B-4bit",
+          "reasoning": true,
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": { "$var": "thinking.enabled" },
+              "reasoning_effort": { "$var": "thinking.effort" }
+            }
+          },
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "xhigh",
+            "xhigh": null
+          }
+        },
+        { "id": "mlx-community--gemma-4-26b-a4b-it-4bit" }
+      ]
+    }
+  }
+}

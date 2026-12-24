@@ -1,0 +1,9 @@
+color: &color "indianred"
+
+k9s:
+  body:
+    logoColor: *color
+  frame:
+    border:
+      fgColor: *color
+      focusColor: *color

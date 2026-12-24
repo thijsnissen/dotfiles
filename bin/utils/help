@@ -1,0 +1,26 @@
+Usage: dotfiles [command] [options]
+
+Commands:
+  load   Load dotfiles configuration to the filesystem (default)
+  save   Save dotfiles configuration from the filesystem
+  list   List all available steps with their descriptions
+  help   Show this help message
+
+Options:
+  --steps <step>...   Run only the specified steps (default: all)
+                      Only valid when a command is specified.
+  --unsafe            Skip confirmation prompts. Useful for non-interactive
+                      environments such as CI or devcontainers.
+
+Examples:
+  dotfiles
+  dotfiles load
+  dotfiles load --steps homebrew ohmyzsh iterm2
+  dotfiles load --unsafe
+  dotfiles load --unsafe --steps sdkman
+  dotfiles save
+  dotfiles save --unsafe
+  dotfiles save --steps homebrew safari
+  dotfiles list
+  dotfiles list --steps k9s github
+  dotfiles help

@@ -1,0 +1,10 @@
+[user]
+    name = Thijs Nissen
+    email = 617073+thijsnissen@users.noreply.github.com
+    signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM460RIL45ooBVsEPr7QGKFppmdAJ4lCcXuLKng7Xev7
+[gpg]
+    format = ssh
+[commit]
+    gpgsign = true
+[push]
+    autoSetupRemote = true

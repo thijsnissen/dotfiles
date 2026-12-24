@@ -1,0 +1,12 @@
+# Oh My Zsh
+
+load() {
+  step "Install Oh My Zsh."
+  [[ -d "${HOME}/.oh-my-zsh" ]] || \
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+  success "Install Oh My Zsh."
+
+  step "Create symlinks."
+  symlink "${ROOT}/zsh/zshrc" "${HOME}/.zshrc"
+  success "Create symlinks."
+}

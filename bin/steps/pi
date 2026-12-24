@@ -1,0 +1,15 @@
+# Pi
+
+load() {
+  if verify_executable "pi"; then
+    step "Create symlinks."
+    symlink "${ROOT}/pi/agent/models.json" "${HOME}/.pi/agent/models.json"
+    symlink "${ROOT}/pi/agent/settings.json" "${HOME}/.pi/agent/settings.json"
+    symlink "${ROOT}/pi/agent/AGENTS.md" "${HOME}/.pi/agent/AGENTS.md"
+    symlink "${ROOT}/pi/agent/extensions" "${HOME}/.pi/agent/extensions"
+    symlink "${ROOT}/pi/agent/skills" "${HOME}/.pi/agent/skills"
+    symlink "${ROOT}/pi/agent/prompts" "${HOME}/.pi/agent/prompts"
+    symlink "${ROOT}/pi/agent/themes/light_lite.json" "${HOME}/.pi/agent/themes/light_lite.json"
+    success "Create symlinks."
+  fi
+}

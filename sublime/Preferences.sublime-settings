@@ -1,0 +1,26 @@
+// Settings in here override those in "Default/Preferences.sublime-settings",
+// and are overridden in turn by syntax-specific settings.
+{
+	"font_face": "FiraCodeNFM-Ret",
+	"font_options":
+	[
+		"gray_antialias"
+	],
+	"font_size": 16,
+	"line_padding_top": 2,
+	"line_padding_bottom": 2,
+	"translate_tabs_to_spaces": true,
+	"rulers": [80],
+	"color_scheme": "Packages/User/Light_Lite.tmTheme",
+	"always_show_minimap_viewport": true,
+	"caret_style": "blink",
+	"highlight_line": true,
+	"highlight_modified_tabs": true,
+	"highlight_gutter": false,
+	"theme": "Adaptive.sublime-theme",
+	"ignored_packages":
+	[
+		"Vintage",
+	],
+	"index_files": true,
+}

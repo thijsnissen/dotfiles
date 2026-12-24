@@ -1,0 +1,33 @@
+# oMLX
+
+_list() {
+  hf cache ls --filter "type=model" --quiet
+}
+
+_install() {
+  local model
+
+  for model in "${OMLX_MODELS[@]}"; do
+    hf download "${model}"
+  done
+}
+
+_cleanup() {
+  local models="${OMLX_MODELS[*]}"
+  local model
+
+  for model in $(_list); do
+    [[ " ${models} " == *" ${model#model/} "* ]] || hf cache rm "${model}" --yes
+  done
+}
+
+load() {
+  if verify_executable "omlx" && verify_executable "hf"; then
+    step "Download models."
+    source "${ROOT}/omlx/models"
+
+    _install
+    _cleanup
+    success "Download models."
+  fi
+}

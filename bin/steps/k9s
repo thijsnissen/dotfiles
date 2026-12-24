@@ -1,0 +1,16 @@
+# k9s
+
+load() {
+  if verify_executable "k9s"; then
+    local k9s_root="${HOME}/Library/Application Support/k9s"
+
+    step "Create symlinks."
+    symlink "${ROOT}/k9s/plugins/debug-container.yaml" "${k9s_root}/plugins/debug-container.yaml"
+    symlink "${ROOT}/k9s/plugins/log-full.yaml" "${k9s_root}/plugins/log-full.yaml"
+    symlink "${ROOT}/k9s/skins/prod-logo.yaml" "${k9s_root}/skins/prod-logo.yaml"
+    symlink "${ROOT}/k9s/skins/accept-logo.yaml" "${k9s_root}/skins/accept-logo.yaml"
+    symlink "${ROOT}/k9s/skins/test-logo.yaml" "${k9s_root}/skins/test-logo.yaml"
+    symlink "${ROOT}/k9s/config.yaml" "${k9s_root}/config.yaml"
+    success "Create symlinks."
+  fi
+}

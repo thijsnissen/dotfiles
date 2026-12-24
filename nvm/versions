@@ -1,0 +1,4 @@
+readonly NODE_VERSIONS=(
+  "--lts"
+  "node"
+)

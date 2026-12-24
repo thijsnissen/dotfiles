@@ -1,0 +1,7 @@
+*
+!bin/dotfiles
+!bin/utils
+!bin/steps/sdkman
+!bin/steps/nvm
+!sdkman/candidates
+!nvm/versions

@@ -1,0 +1,81 @@
+# Usage: sb <dir> [--replace] — rebuild without cache and recreate this sandbox with --replace.
+
+sb() {
+  setopt local_options local_traps err_return no_unset pipe_fail no_monitor no_notify
+
+  local -r root="${DOTFILES:h}"
+  local -r image="sandbox"
+
+  _sb_token() {
+    pi auth print-bearer-token --provider openai --min-expiry 20m 2>/dev/null
+  }
+
+  _sb_build() {
+    docker buildx build "${@}" --output=type=docker,dest=- \
+      -f "${root}/microsandbox/Dockerfile" -t "${image}" "${root}" | msb load
+  }
+
+  _sb_rotate() {
+    local name="${1}"
+    local token
+
+    while sleep 600; do
+      if ! token="$(_sb_token)"; then
+        echo "OpenAI token lookup failed; leaving the sandbox secret unchanged." >&2
+        continue
+      fi
+
+      OPENAI_ACCESS_TOKEN="${token}" \
+        msb modify "${name}" --secret "OPENAI_ACCESS_TOKEN@api.openai.com" &>/dev/null \
+        || echo "Token rotation failed; retrying in 10 minutes." >&2
+    done
+  }
+
+  _sb_stop() {
+    pkill -P "${1}" 2>/dev/null
+    kill "${1}" 2>/dev/null
+  }
+
+  _sb_run() {
+    local -x SB_WORKDIR="${1:A}"
+    local -x SB_DOTFILES="${root}"
+    local replace="${2:-}"
+    local gitdir
+    local digest
+    local name
+    local rotate_pid
+    local result=0
+    local volume
+
+    gitdir="$(git -C "${SB_WORKDIR}" rev-parse --path-format=absolute --git-common-dir)"
+    [[ "${gitdir}" == "${SB_WORKDIR}/.git" ]] || volume="--volume=${gitdir}:${gitdir}:ro"
+
+    digest="$(printf '%s' "${SB_WORKDIR}" | shasum -a 256)"
+    name="sb-${${(L)SB_WORKDIR:t}//[^a-z0-9]/}-${digest[1,12]}"
+
+    if [[ -n "${replace}" ]] || ! msb image inspect "${image}" &>/dev/null; then
+      _sb_build ${replace:+--no-cache}
+    fi
+
+    trap 'return 130' INT
+    trap 'return 143' TERM
+
+    {
+      _sb_rotate "${name}" & rotate_pid=$!
+
+      OPENAI_ACCESS_TOKEN="$(_sb_token || echo logged-out)" \
+        msb run ${replace} ${volume} --pull never --name "${name}" \
+        --conf "${root}/microsandbox/sandbox.yaml" -- /.msb/scripts/attach || result=$?
+    } always {
+      _sb_stop "${rotate_pid}" || true
+    }
+
+    return "${result}"
+  }
+
+  {
+    _sb_run "${@}"
+  } always {
+    unfunction _sb_token _sb_build _sb_rotate _sb_stop _sb_run
+  }
+}

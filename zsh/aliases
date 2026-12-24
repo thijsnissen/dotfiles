@@ -1,0 +1,16 @@
+# For a full list of active aliases, run `alias`.
+
+alias dev="cd ${HOME}/dev"
+alias subl="open -a /Applications/Sublime\ Text.app"
+alias idea="open -a /Applications/IntelliJ\ IDEA.app"
+alias gw="./gradlew"
+alias sdkls="ls -1 ${HOME}/.sdkman/candidates/"
+alias cat="bat -pp"
+alias ls="eza"
+alias ll="eza -lh --icons --git"
+alias la="eza -lah --icons --git"
+alias lt="eza --tree --icons"
+alias l="eza -lah --icons --git"
+alias lsa="eza -a --icons"
+alias proton="cd ${HOME}/Library/CloudStorage/ProtonDrive-*-folder"
+alias coursierc="cd ${HOME}/Library/Caches/Coursier/v1/"

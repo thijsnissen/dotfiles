@@ -1,0 +1,25 @@
+# Safari
+
+load() {
+  if verify_drive && verify_executable "Safari"; then
+    killall -q "Safari" || true
+
+    step "Load configuration."
+    plutil -convert binary1 \
+      -o "${HOME}/Library/Safari/Bookmarks.plist" \
+      "${DRIVE_FOLDER}/dotfiles/safari/Bookmarks.xml"
+    success "Load configuration."
+  fi
+}
+
+save() {
+  if verify_drive && verify_executable "Safari"; then
+    killall -q "Safari" || true
+
+    step "Save configuration."
+    plutil -convert xml1 \
+      -o "${DRIVE_FOLDER}/dotfiles/safari/Bookmarks.xml" \
+      "${HOME}/Library/Safari/Bookmarks.plist"
+    success "Save configuration."
+  fi
+}

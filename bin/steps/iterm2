@@ -1,0 +1,22 @@
+# iTerm2
+
+load() {
+  if verify_executable "iTerm" && verify_executable "bat"; then
+    killall -q "iTerm2" || true
+
+    local profiles_root="${HOME}/Library/Application Support/iTerm2/DynamicProfiles"
+
+    step "Create symlinks."
+    symlink "${ROOT}/sublime/Light_Lite.tmTheme" "$(bat --config-dir)/themes/Light_Lite.tmTheme"
+    symlink "${ROOT}/iterm2/Light_Lite_Profile.json" "${profiles_root}/Light_Lite_Profile.json"
+    success "Create symlinks."
+
+    step "Refresh bat binary cache."
+    bat cache --build
+    success "Refresh bat binary cache."
+
+    step "Load default profile."
+    defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "CC91E4C4-D191-4345-AEC3-A0BFE06572FB"
+    success "Load default profile."
+  fi
+}

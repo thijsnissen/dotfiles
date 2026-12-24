@@ -1,0 +1,4 @@
+readonly OMLX_MODELS=(
+  "mlx-community/Qwen3.8-27B-4bit"
+  "mlx-community/gemma-4-26b-a4b-it-4bit"
+)

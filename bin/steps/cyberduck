@@ -1,0 +1,17 @@
+# Cyberduck
+
+load() {
+  if verify_drive && verify_executable "Cyberduck"; then
+    killall -q "Cyberduck" || true
+
+    local cyberduck_root="${HOME}/Library/Group Containers/G69SCX94XU.duck/Library/Application Support/duck"
+
+    local -a licenses=("${DRIVE_FOLDER}"/dotfiles/cyberduck/*.cyberducklicense)
+    local license="${licenses[0]}"
+
+    step "Create symlinks."
+    symlink "${DRIVE_FOLDER}/dotfiles/cyberduck/Bookmarks" "${cyberduck_root}/Bookmarks"
+    symlink "${license}" "${cyberduck_root}/$(basename "${license}")"
+    success "Create symlinks."
+  fi
+}
