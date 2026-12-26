@@ -1,0 +1,25 @@
+# Stats
+
+load() {
+  if verify_drive && verify_executable "Stats"; then
+    killall -q "Stats" || true
+
+    step "Load settings."
+    defaults import eu.exelban.Stats "${DRIVE_FOLDER}/dotfiles/stats/Stats.plist"
+    success "Load settings."
+
+    open -a "Stats"
+  fi
+}
+
+save() {
+  if verify_drive && verify_executable "Stats"; then
+    killall -q "Stats" || true
+
+    step "Save settings."
+    defaults export eu.exelban.Stats "${DRIVE_FOLDER}/dotfiles/stats/Stats.plist"
+    success "Save settings."
+
+    open -a "Stats"
+  fi
+}

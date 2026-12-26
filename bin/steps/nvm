@@ -1,0 +1,56 @@
+# NVM
+
+_install_versions() {
+  local -a versions=()
+  local version
+
+  for version in "${NODE_VERSIONS[@]}"; do
+    versions+=($(nvm version-remote "${version}"))
+  done
+
+  for version in "${versions[@]}"; do
+    _install "${version}"
+  done
+
+  _cleanup "${versions[@]}"
+}
+
+_install() {
+  local version="${1}"
+
+  nvm install "${version}"
+  nvm alias default "${version}"
+  nvm use default
+}
+
+_installed_versions() {
+  nvm ls "v*" | grep -oE "v[0-9]+\.[0-9]+\.[0-9]+"
+}
+
+_cleanup() {
+  local versions="${*}"
+  local version
+
+  for version in $(_installed_versions); do
+    [[ " ${versions} " == *" ${version} "* ]] || nvm uninstall "${version}"
+  done
+}
+
+load() {
+  set +u
+
+  step "Install or update NVM."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh)"
+  export NVM_DIR="${HOME}/.nvm"
+  [[ -s "${NVM_DIR}/nvm.sh" ]] && source "${NVM_DIR}/nvm.sh"
+  success "Install or update NVM."
+
+  if verify_executable "nvm"; then
+    step "Install Node."
+    source "${ROOT}/nvm/versions"
+    _install_versions
+    success "Install Node."
+  fi
+
+  set -u
+}

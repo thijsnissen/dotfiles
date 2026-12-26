@@ -1,0 +1,9 @@
+<templateSet group="scala">
+  <template name="fcc" value="final case class $CLASS_NAME$($ARGUMENTS$)" description="Final case class" toReformat="false" toShortenFQNames="true">
+    <variable name="CLASS_NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="ARGUMENTS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="SCALA_CODE" value="true" />
+    </context>
+  </template>
+</templateSet>

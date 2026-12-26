@@ -1,0 +1,47 @@
+# recursively rm dir
+rm_dir() {
+  _rm_dir_parse_args() {
+    if [[ -z "${1}" ]]; then
+      echo "ℹ️  Usage: rm_dir <directory-name>"
+
+      return 1
+    fi
+
+    targets=("${(@f)$(find . -name "${1}" -type d -prune)}")
+
+    if [[ -z "${targets[@]}" ]]; then
+      echo "📭 No matching directories found for '${1}'"
+
+      return 1
+    fi
+  }
+
+  _rm_dir_confirm() {
+    local r
+
+    printf "%s\n" "${targets[@]}" | sort
+    read "r?⚠️ Are you sure? (Y/n) "
+
+    if [[ ! "${r}" =~ ^[Yy]$ ]]; then
+      echo "❌ Aborted"
+
+      return 1
+    fi
+  }
+
+  _rm_dir_process() {
+    rm -rf "${targets[@]}"
+
+    echo "✅ Done"
+  }
+
+  local -a targets
+
+  {
+    _rm_dir_parse_args "${1}" &&
+      _rm_dir_confirm &&
+      _rm_dir_process
+  } always {
+    unfunction _rm_dir_parse_args _rm_dir_confirm _rm_dir_process
+  }
+}

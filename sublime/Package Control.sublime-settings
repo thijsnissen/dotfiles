@@ -1,0 +1,14 @@
+{
+	"bootstrapped": true,
+	"in_process_packages":
+	[
+	],
+	"installed_packages":
+	[
+		"EdifactHighlighter",
+		"Indent XML",
+		"Kotlin",
+		"Package Control",
+		"Pretty JSON",
+	],
+}

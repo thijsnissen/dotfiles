@@ -1,0 +1,41 @@
+# IntelliJ IDEA
+
+load() {
+  local plugin
+
+  if verify_drive && verify_executable "IntelliJ IDEA"; then
+    local -a configurations=("${HOME}/Library/Application Support/JetBrains"/IntelliJIdea*)
+    local idea_configuration="${configurations[${#configurations[@]}-1]}"
+
+    if [[ -d "${idea_configuration}" ]]; then
+      killall -q "idea" || true
+
+      step "Create symlinks."
+      symlink "${DRIVE_FOLDER}/dotfiles/idea/dataSources.xml" "${idea_configuration}/options/dataSources.xml"
+      symlink "${DRIVE_FOLDER}/dotfiles/idea/dataSources.local.xml" "${idea_configuration}/options/dataSources.local.xml"
+      symlink "${ROOT}/idea/codestyles/Default.xml" "${idea_configuration}/codestyles/Default.xml"
+      symlink "${ROOT}/idea/colors/Light_Lite.icls" "${idea_configuration}/colors/Light_Lite.icls"
+      symlink "${ROOT}/idea/keymaps/custom.xml" "${idea_configuration}/keymaps/custom.xml"
+      symlink "${ROOT}/idea/options/mac/keymap.xml" "${idea_configuration}/options/mac/keymap.xml"
+      symlink "${ROOT}/idea/options/colors.scheme.xml" "${idea_configuration}/options/colors.scheme.xml"
+      symlink "${ROOT}/idea/options/customization.xml" "${idea_configuration}/options/customization.xml"
+      symlink "${ROOT}/idea/options/databaseDrivers.xml" "${idea_configuration}/options/databaseDrivers.xml"
+      symlink "${ROOT}/idea/options/editor.xml" "${idea_configuration}/options/editor.xml"
+      symlink "${ROOT}/idea/options/editor-font.xml" "${idea_configuration}/options/editor-font.xml"
+      symlink "${ROOT}/idea/options/ide.general.xml" "${idea_configuration}/options/ide.general.xml"
+      symlink "${ROOT}/idea/options/laf.xml" "${idea_configuration}/options/laf.xml"
+      symlink "${ROOT}/idea/options/terminal-font.xml" "${idea_configuration}/options/terminal-font.xml"
+      symlink "${ROOT}/idea/options/ui.lnf.xml" "${idea_configuration}/options/ui.lnf.xml"
+      symlink "${ROOT}/idea/templates" "${idea_configuration}/templates"
+      success "Create symlinks."
+
+      step "Install plugins."
+      while IFS= read -r plugin || [[ -n "${plugin}" ]]; do
+        "/Applications/IntelliJ IDEA.app/Contents/MacOS/idea" installPlugins "${plugin}"
+      done < "${ROOT}/idea/installed.txt"
+      success "Install plugins."
+    else
+      error "Unable to locate configuration directory."
+    fi
+  fi
+}

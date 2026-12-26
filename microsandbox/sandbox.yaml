@@ -1,0 +1,80 @@
+# `sb` sets SB_WORKDIR to the project directory and SB_DOTFILES to the dotfiles root.
+
+image:
+  oci: "sandbox"
+  upper_size: "16G"
+cpus: 4
+memory: "8G"
+shell: "/bin/zsh"
+workdir: "${SB_WORKDIR}"
+env:
+  OMLX_BASE_URL: "http://host.microsandbox.internal:8000/v1"
+  COLORTERM: "truecolor"
+
+mounts:
+  # Allow worktree edits while keeping Git metadata read-only.
+  - "${SB_WORKDIR}:${SB_WORKDIR}"
+  - "${SB_WORKDIR}/.git:${SB_WORKDIR}/.git:ro"
+  # Pi configuration
+  - "${SB_DOTFILES}/pi/agent/AGENTS.md:/root/.pi/agent/AGENTS.md:ro"
+  - "${SB_DOTFILES}/pi/agent/models.json:/root/.pi/agent/models.json:ro"
+  - "${SB_DOTFILES}/pi/agent/extensions:/root/.pi/agent/extensions:ro"
+  - "${SB_DOTFILES}/pi/agent/skills:/root/.pi/agent/skills:ro"
+  - "${SB_DOTFILES}/pi/agent/prompts:/root/.pi/agent/prompts:ro"
+  - "${SB_DOTFILES}/pi/agent/themes:/root/.pi/agent/themes:ro"
+
+patches:
+  - copy_file:
+      src: "${SB_DOTFILES}/pi/agent/settings.json"
+      dst: "/root/.pi/agent/settings.json"
+      mode: "0644"
+      replace: true
+  - text:
+      path: "/root/.pi/agent/auth.json"
+      mode: "0600"
+      replace: true
+      # Far-future expiry so guest Pi never refreshes. Token rotation is handled in `sb`.
+      content: |
+        {
+          "openai": {
+            "type": "oauth",
+            "access": "MSB_OPENAI_ACCESS_TOKEN",
+            "refresh": "",
+            "expires": 99999999999999
+          }
+        }
+
+scripts:
+  attach: |
+    set -e
+    sh /usr/local/bin/msb-trust.sh chrome
+    for jdk in "$HOME"/.sdkman/candidates/java/*(N); do
+      [[ ! -L "$jdk" && -x "$jdk/bin/keytool" ]] || continue
+      JAVA_HOME="$jdk" sh /usr/local/bin/msb-trust.sh java
+    done
+    exec zsh -l
+
+network:
+  allow:
+    - "dns"
+    - "host:tcp:8000"
+    - "api.openai.com:tcp:443"
+    - "pi.dev:tcp:443"
+    - "registry.npmjs.org:tcp:443"
+    - "repo1.maven.org:tcp:443"
+    - "repo.maven.apache.org:tcp:443"
+    - "plugins.gradle.org:tcp:443"
+    - "plugins-artifacts.gradle.org:tcp:443"
+    - "services.gradle.org:tcp:443"
+    - "github.com:tcp:443"
+    - "release-assets.githubusercontent.com:tcp:443"
+
+secrets:
+  OPENAI_ACCESS_TOKEN:
+    placeholder: "MSB_OPENAI_ACCESS_TOKEN"
+    allow:
+      - "api.openai.com"
+    substitution:
+      headers: true
+      header_fields:
+        - "authorization"

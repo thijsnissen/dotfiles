@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#
+# Dotfiles — Initialization
+
+set -euo pipefail
+
+init() {
+  local branch="${1:-main}"
+  local dotfiles_folder="${HOME}/.dotfiles"
+
+  [[ -d "${dotfiles_folder}" ]] || \
+    git clone --branch "${branch}" https://github.com/thijsnissen/dotfiles.git "${dotfiles_folder}"
+
+  cd "${dotfiles_folder}"
+
+  ./bin/dotfiles
+}
+
+init "${@-}"

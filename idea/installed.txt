@@ -1,0 +1,3 @@
+org.intellij.scala
+com.chylex.intellij.inspectionlens
+zio.intellij.zio-intellij

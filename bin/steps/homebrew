@@ -1,0 +1,40 @@
+# Homebrew
+
+_cleanup() {
+  step "Cleanup packages from Brewfile."
+  brew bundle cleanup --file="${ROOT}/homebrew/Brewfile"
+  success "Cleanup packages from Brewfile."
+}
+
+load() {
+  step "Install Homebrew."
+  verify_executable "brew" || \
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  success "Install Homebrew."
+
+  if verify_executable "brew"; then
+    step "Trust formulas."
+    brew trust --formula jundot/omlx/omlx
+    brew trust --formula superradcompany/tap/microsandbox
+    success "Trust formulas."
+
+    _cleanup
+
+    step "Load packages from Brewfile."
+    brew update
+    brew upgrade --greedy
+    brew bundle --file="${ROOT}/homebrew/Brewfile"
+    success "Load packages from Brewfile."
+  fi
+}
+
+save() {
+  if verify_executable "brew"; then
+    _cleanup
+
+    step "Save Brewfile."
+    brew bundle dump --force --file="${ROOT}/homebrew/Brewfile"
+    success "Save Brewfile."
+  fi
+}

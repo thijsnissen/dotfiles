@@ -1,0 +1,13 @@
+readonly CANDIDATES=("gradle" "sbt" "maven" "java" "kotlin" "scala")
+
+readonly JAVA_VERSIONS=(
+  "$(sdk_get_version java '21\.[0-9\.]+(\+[0-9]+)?-tem')"
+  "$(sdk_get_version java '25\.[0-9\.]+(\+[0-9]+)?-tem')"
+  "$(sdk_get_version java '[0-9\.]+(\+[0-9]+)?-tem')"
+)
+
+readonly SCALA_VERSIONS=(
+  "$(sdk_get_version scala '2\.[0-9]+\.[0-9]+')"
+  "$(sdk_get_version scala '3\.9\.[0-9]+')"
+  "$(sdk_get_version scala)"
+)

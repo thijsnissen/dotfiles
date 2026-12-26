@@ -1,0 +1,258 @@
+{
+  "Profiles": [
+    {
+      "ASCII Anti Aliased": true,
+      "ASCII Ligatures": true,
+      "Ambiguous Double Width": false,
+      "Ansi 0 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.13333333333333333,
+        "Color Space": "sRGB",
+        "Green Component": 0.13333333333333333,
+        "Red Component": 0.13333333333333333
+      },
+      "Ansi 1 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.20392156862745098,
+        "Color Space": "sRGB",
+        "Green Component": 0.2627450980392157,
+        "Red Component": 0.91764705882352937
+      },
+      "Ansi 10 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.45098039215686275,
+        "Color Space": "sRGB",
+        "Green Component": 0.73333333333333328,
+        "Red Component": 0.3411764705882353
+      },
+      "Ansi 11 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.27843137254901962,
+        "Color Space": "sRGB",
+        "Green Component": 0.81960784313725488,
+        "Red Component": 0.99215686274509807
+      },
+      "Ansi 12 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.96862745098039216,
+        "Color Space": "sRGB",
+        "Green Component": 0.6588235294117647,
+        "Red Component": 0.43137254901960786
+      },
+      "Ansi 13 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.20392156862745098,
+        "Color Space": "sRGB",
+        "Green Component": 0.2627450980392157,
+        "Red Component": 0.91764705882352937
+      },
+      "Ansi 14 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.32549019607843138,
+        "Color Space": "sRGB",
+        "Green Component": 0.6588235294117647,
+        "Red Component": 0.20392156862745098
+      },
+      "Ansi 15 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 1,
+        "Color Space": "sRGB",
+        "Green Component": 1,
+        "Red Component": 1
+      },
+      "Ansi 2 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.32549019607843138,
+        "Color Space": "sRGB",
+        "Green Component": 0.6588235294117647,
+        "Red Component": 0.20392156862745098
+      },
+      "Ansi 3 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.019607843137254902,
+        "Color Space": "sRGB",
+        "Green Component": 0.73725490196078436,
+        "Red Component": 0.9882352941176471
+      },
+      "Ansi 4 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.95686274509803926,
+        "Color Space": "sRGB",
+        "Green Component": 0.52156862745098043,
+        "Red Component": 0.25882352941176467
+      },
+      "Ansi 5 Color": {
+        "Alpha Component": 0.69999999999999996,
+        "Blue Component": 0.20392156862745098,
+        "Color Space": "sRGB",
+        "Green Component": 0.2627450980392157,
+        "Red Component": 0.91764705882352937
+      },
+      "Ansi 6 Color": {
+        "Alpha Component": 0.80000000000000004,
+        "Blue Component": 0.32549019607843138,
+        "Color Space": "sRGB",
+        "Green Component": 0.6588235294117647,
+        "Red Component": 0.20392156862745098
+      },
+      "Ansi 7 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.46666666666666667,
+        "Color Space": "sRGB",
+        "Green Component": 0.46666666666666667,
+        "Red Component": 0.46666666666666667
+      },
+      "Ansi 8 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.66666666666666663,
+        "Color Space": "sRGB",
+        "Green Component": 0.66666666666666663,
+        "Red Component": 0.66666666666666663
+      },
+      "Ansi 9 Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.27058823529411763,
+        "Color Space": "sRGB",
+        "Green Component": 0.33333333333333331,
+        "Red Component": 0.94117647058823528
+      },
+      "BM Growl": true,
+      "Background Color": {
+        "Alpha Component": 1,
+        "Blue Component": 1,
+        "Color Space": "sRGB",
+        "Green Component": 1,
+        "Red Component": 1
+      },
+      "Background Image Location": "",
+      "Badge Color": {
+        "Alpha Component": 0.5,
+        "Blue Component": 0.20392156862745098,
+        "Color Space": "sRGB",
+        "Green Component": 0.2627450980392157,
+        "Red Component": 0.91764705882352937
+      },
+      "Blinking Cursor": true,
+      "Blur": false,
+      "Bold Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.95686274509803926,
+        "Color Space": "sRGB",
+        "Green Component": 0.52156862745098043,
+        "Red Component": 0.25882352941176467
+      },
+      "Bound Hosts": [],
+      "Character Encoding": 4,
+      "Close Sessions On End": true,
+      "Columns": 100,
+      "Command": "",
+      "Cursor Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.13333333333333333,
+        "Color Space": "sRGB",
+        "Green Component": 0.13333333333333333,
+        "Red Component": 0.13333333333333333
+      },
+      "Cursor Guide Color": {
+        "Alpha Component": 0.25,
+        "Blue Component": 0.95686274509803926,
+        "Color Space": "sRGB",
+        "Green Component": 0.52156862745098043,
+        "Red Component": 0.25882352941176467
+      },
+      "Cursor Text Color": {
+        "Alpha Component": 1,
+        "Blue Component": 1,
+        "Color Space": "sRGB",
+        "Green Component": 1,
+        "Red Component": 1
+      },
+      "Custom Command": "No",
+      "Custom Directory": "No",
+      "Default Bookmark": "No",
+      "Description": "Default",
+      "Disable Window Resizing": true,
+      "Draw Powerline Glyphs": true,
+      "Flashing Bell": false,
+      "Foreground Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.13333333333333333,
+        "Color Space": "sRGB",
+        "Green Component": 0.13333333333333333,
+        "Red Component": 0.13333333333333333
+      },
+      "Guid": "CC91E4C4-D191-4345-AEC3-A0BFE06572FB",
+      "Has Hotkey": false,
+      "Horizontal Spacing": 1,
+      "Idle Code": 0,
+      "Jobs to Ignore": [
+        "rlogin",
+        "ssh",
+        "slogin",
+        "telnet"
+      ],
+      "Keyboard Map": {},
+      "Link Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.95686274509803926,
+        "Color Space": "sRGB",
+        "Green Component": 0.52156862745098043,
+        "Red Component": 0.25882352941176467
+      },
+      "Match Background Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.32116127014160156,
+        "Color Space": "P3",
+        "Green Component": 0.98600882291793823,
+        "Red Component": 0.99697142839431763
+      },
+      "Mouse Reporting": true,
+      "Name": "Light Lite",
+      "Non Ascii Font": "Monaco 12",
+      "Non-ASCII Anti Aliased": true,
+      "Normal Font": "FiraCodeNFM-Ret 16",
+      "Option Key Sends": 0,
+      "Prompt Before Closing 2": false,
+      "Right Option Key Sends": 0,
+      "Rows": 20,
+      "Screen": -1,
+      "Scrollback Lines": 0,
+      "Selected Text Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.13333333333333333,
+        "Color Space": "sRGB",
+        "Green Component": 0.13333333333333333,
+        "Red Component": 0.13333333333333333
+      },
+      "Selection Color": {
+        "Alpha Component": 1,
+        "Blue Component": 0.8666666666666667,
+        "Color Space": "sRGB",
+        "Green Component": 0.8666666666666667,
+        "Red Component": 0.8666666666666667
+      },
+      "Send Code When Idle": false,
+      "Shortcut": "",
+      "Show Mark Indicators": false,
+      "Show Offscreen Command line": true,
+      "Silence Bell": false,
+      "Smart Cursor Color": false,
+      "Sync Title": false,
+      "Tags": [],
+      "Terminal Type": "xterm-256color",
+      "Transparency": 0,
+      "Unlimited Scrollback": true,
+      "Use Bold Font": true,
+      "Use Bright Bold": true,
+      "Use Cursor Guide": false,
+      "Use Italic Font": true,
+      "Use Non-ASCII Font": false,
+      "Use Tab Color": false,
+      "Use Underline Color": false,
+      "Vertical Spacing": 1.5,
+      "Visual Bell": true,
+      "Window Type": 0,
+      "Working Directory": "~/"
+    }
+  ]
+}

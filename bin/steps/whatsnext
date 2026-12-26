@@ -1,0 +1,46 @@
+# What's next?
+
+load() {
+  step "Install Safari browser extensions."
+  log "Proton Pass: https://apps.apple.com/nl/app/proton-pass-for-safari/id6502835663"
+  log "uBlock Origin Light: https://apps.apple.com/us/app/ublock-origin-lite/id6745342698"
+  log "Standaard filtermodus > Optimaal and Filterlijsten > EasyList/uBO – Cookie Notices"
+
+  newline
+
+  step "macOS settings."
+  log "Set the resolution of the build-in screen to 'More space'."
+  log "Disable Apple Intelligence and Siri."
+  log "Remove CMD + Space hotkey from Spotlight"
+  log "Enable Firewall and FileVault."
+  log "Verify privacy/location settings."
+  log "Set battery charge limit to 80%."
+
+  newline
+
+  step "Raycast settings."
+  log "Install Coffee extension: https://www.raycast.com/mooxl/coffee"
+  log "Appoint CMD + Space hotkey to Raycast."
+  log "Set window manager padding to 16px"
+  log "Disable Advanced > Favicon Provider and Clipboard History > Show visual information for links"
+
+  newline
+
+  step "Install Logic Pro."
+  log "Logic Pro: https://apps.apple.com/nl/app/logic-pro/id634148309"
+  log "RME Fireface UFX II DriverKit driver: https://rme-audio.de/rme-macos.html"
+  log "ValhallaPlate: https://valhalladsp.com/my-account/"
+  log "ValhallaRoom: https://valhalladsp.com/my-account/"
+  log "ValhallaVintageVerb: https://valhalladsp.com/my-account/"
+  log "Soundtoys Decapitator: https://accounts.soundtoys.com/"
+  log "Soundtoys EchoBoy: https://accounts.soundtoys.com/"
+  log "Soundtoys MicroShift: https://accounts.soundtoys.com/"
+  log "Soundtoys Sie-Q: https://accounts.soundtoys.com/"
+  log "Sonnox Oxford Inflator: https://sonnox.com/login.php"
+  log "Oeksound Soothe2: https://oeksound.com/plugins/soothe2/"
+  log "Oeksound Spiff: https://oeksound.com/plugins/spiff/"
+  log "Mathew Lane DrMS: https://www.mathewlane.com/plugins/drms/"
+  log "FabFilter Pro-L 2: https://www.fabfilter.com/download#download-pro-l-2-limiter-plug-in"
+  log "FabFilter Pro-Q 3: https://www.fabfilter.com/support/downloads#Pro-Q-3.27"
+  log "FabFilter Saturn 2: https://www.fabfilter.com/download#download-saturn-2-multiband-distortion-saturation-plug-in"
+}

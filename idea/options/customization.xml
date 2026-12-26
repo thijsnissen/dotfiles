@@ -1,0 +1,27 @@
+<application>
+  <component name="com.intellij.ide.ui.customization.CustomActionsSchema">
+    <group value="CodeWithMeToolbarGroupNewUi" is_group="true" forse_popup="false" action_type="-1" position="3">
+      <path value="root" />
+      <path value="Main Toolbar" />
+      <path value="Right" />
+    </group>
+    <group value="PhpListenDebugAction" is_action="true" action_type="-1" position="1">
+      <path value="root" />
+      <path value="Main Toolbar" />
+      <path value="Right" />
+    </group>
+    <group value="PhpListenDebugAction" is_action="true" action_type="1" position="2">
+      <path value="root" />
+      <path value="Main Toolbar" />
+      <path value="Right" />
+    </group>
+    <group value="VcsGroups" is_group="true" forse_popup="true" action_type="1" position="3">
+      <path value="root" />
+      <path value="Main Toolbar" />
+      <path value="Right" />
+    </group>
+    <action id="Git.Menu" icon="Github.Open.In.Browser" />
+    <action id="VcsGroups" icon="Github.Pull.Request.Show.In.Toolwindow" />
+    <action id="Notifications" icon="ActivateNotificationsToolWindow" />
+  </component>
+</application>

@@ -1,0 +1,17 @@
+# Make vim the default editor
+export EDITOR="vim"
+
+# Opt out of Homebrew’s analytics
+export HOMEBREW_NO_ANALYTICS=1
+
+# Change the default theme for bat to Light Lite
+export BAT_THEME="Light_Lite"
+
+# Make dotfiles manager available globally
+export PATH="${DOTFILES}/../bin:${PATH}"
+
+# Set nvm working directory
+export NVM_DIR="${HOME}/.nvm"
+
+# Use Proton Pass SSH Agent
+export SSH_AUTH_SOCK="${HOME}/.ssh/proton-pass-ssh-agent.sock"

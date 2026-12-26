@@ -1,0 +1,42 @@
+# Path to your oh-my-zsh installation.
+ZSH="${HOME}/.oh-my-zsh"
+
+# Set name of the theme to load
+ZSH_THEME="agnoster"
+
+# Use hyphen-insensitive completion, _ and - will be interchangeable.
+HYPHEN_INSENSITIVE="true"
+
+# Display red dots whilst waiting for completion.
+COMPLETION_WAITING_DOTS="true"
+
+# Hide username in prompt
+DEFAULT_USER="$(whoami)"
+
+# Which plugins would you like to load?
+# Standard plugins can be found in $ZSH/plugins/
+# Custom plugins may be added to $ZSH_CUSTOM/plugins/
+# Example format: plugins=(rails git textmate ruby lighthouse)
+# Add wisely, as too many plugins slow down shell startup.
+plugins=(git)
+
+source "${ZSH}/oh-my-zsh.sh"
+
+DOTFILES="${${(%):-%x}:A:h}"
+source "${DOTFILES}/agnoster"
+source "${DOTFILES}/aliases"
+source "${DOTFILES}/exports"
+source "${DOTFILES}/keybindings"
+
+fpath=("${DOTFILES}/functions" "${fpath[@]}")
+autoload -Uz ${DOTFILES}/functions/*(N:t)
+
+[[ -s "${NVM_DIR}/nvm.sh" ]] && source "${NVM_DIR}/nvm.sh"
+[[ -s "${NVM_DIR}/bash_completion" ]] && source "${NVM_DIR}/bash_completion"
+
+source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="${HOME}/.sdkman"
+[[ -s "${HOME}/.sdkman/bin/sdkman-init.sh" ]] && source "${HOME}/.sdkman/bin/sdkman-init.sh"

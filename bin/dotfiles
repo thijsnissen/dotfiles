@@ -1,0 +1,200 @@
+#!/usr/bin/env bash
+#
+# Dotfiles — Manager
+
+set -euo pipefail
+
+# Steps `homebrew` and `drive` need to run first,
+# because later steps depend on their output.
+readonly STEPS=(
+  "homebrew|Homebrew|Dependencies defined in Brewfile."
+  "drive|Proton Drive|Cloud storage configuration."
+  "cyberduck|Cyberduck|SFTP bookmarks."
+  "filesystem|Filesystem|Filesystem structure, defaults and preferences."
+  "github|GitHub|Global git configuration."
+  "idea|IntelliJ IDEA|IDE preferences and color scheme."
+  "iterm2|iTerm2|Terminal preferences and color scheme."
+  "k9s|k9s|Kubernetes cluster configuration."
+  "nvm|NVM|Node.js version manager."
+  "ohmyzsh|Oh My Zsh|Zsh configuration and plugins."
+  "omlx|oMLX|Download local MLX models from Hugging Face."
+  "pi|Pi|Pi coding harness configuration."
+  "safari|Safari|Bookmarks and reading list."
+  "sdkman|SDKMAN!|Software Development Kit configuration."
+  "stats|Stats|System monitor configuration."
+  "sublime|Sublime Text|Editor preferences and color scheme."
+  "tmux|Tmux|Terminal multiplexer configuration."
+  "whatsnext|What's next?|Additional manual steps."
+)
+
+source "$(dirname "${BASH_SOURCE[0]}")/utils/utils"
+
+_steps() {
+  local -a result=()
+  local step s
+
+  for step in "${STEPS[@]}"; do
+    IFS='|' read -r s _ <<< "${step}"
+    result+=("${s}")
+  done
+
+  [[ "${#result[@]}" -eq 0 ]] || echo "${result[@]}"
+}
+
+_filtered_steps() {
+  local -a result=() notfound=()
+  local steps=" $(_steps) "
+  local filter nf
+
+  for filter in "${@}"; do
+    if [[ "${steps}" == *" ${filter} "* ]]; then
+      result+=("${filter}")
+    else
+      notfound+=("${filter}")
+    fi
+  done
+
+  if [[ "${#notfound[@]}" -gt 0 ]]; then
+    for nf in "${notfound[@]}"; do
+      warn "Skipping unknown step ${nf}."
+    done
+
+    newline >&2
+  fi
+
+  [[ "${#result[@]}" -eq 0 ]] || echo "${result[@]}"
+}
+
+_exit() { _help; exit 1; }
+
+_command() {
+  local action="${1}"
+  shift
+  local -a filters=("${@}")
+  local filter step s n
+
+  _confirm "${action}" "${filters[@]}"
+
+  newline
+
+  for filter in "${filters[@]}"; do
+    for step in "${STEPS[@]}"; do
+      IFS='|' read -r s n _ <<< "${step}"
+
+      if [[ "${filter}" == "${s}" ]]; then
+        bold "== ${n} =="
+        unset -f "${action}"
+        source "${ROOT}/bin/steps/${s}"
+
+        if declare -f "${action}" &>/dev/null; then
+          "${action}"
+        else
+          warn "Method ${action} is not defined for step ${s}."
+        fi
+
+        newline
+
+        break
+      fi
+    done
+  done
+}
+
+_confirm() {
+  local action="${1}"
+  shift
+  local steps="${*}"
+
+  warn "This script will run the .dotfiles manager on your system."
+  warn "Unsafe: ${UNSAFE}"
+  warn "Action: ${action}"
+  warn "Steps:  ${steps// /, }"
+
+  confirm "Continue" || exit 1
+}
+
+_load() {
+  bold "Dotfiles Manager: Load started."
+
+  newline
+
+  _command "load" "${@}"
+
+  warn "Restart your system for changes to take effect."
+
+  newline
+
+  bold "Dotfiles Manager: Load completed."
+}
+
+_save() {
+  bold "Dotfiles Manager: Save started."
+
+  newline
+
+  _command "save" "${@}"
+
+  bold "Dotfiles Manager: Save completed."
+}
+
+_list() {
+  local -a filters=("${@}")
+  local filter step s n d
+
+  bold "Dotfiles Manager: List."
+
+  newline
+
+  for filter in "${filters[@]}"; do
+    for step in "${STEPS[@]}"; do
+      IFS='|' read -r s n d <<< "${step}"
+
+      if [[ "${filter}" == "${s}" ]]; then
+        bold "== ${n} =="
+        log "Step:        ${s}"
+        log "Description: ${d}"
+        newline
+
+        break
+      fi
+    done
+  done
+}
+
+_help() {
+  bold "Dotfiles Manager: Help."
+
+  newline
+
+  cat "${ROOT}/bin/utils/help"
+}
+
+run() {
+  local action="${1:-load}"
+  local -a steps=()
+
+  bold "=== Dotfiles Manager ==="
+
+  newline
+
+  [[ "${action}" =~ ^(load|save|list|help)$ ]] || _exit
+  shift
+
+  if [[ "${1:-}" == "--unsafe" ]]; then
+    shift
+    UNSAFE=true
+  fi
+
+  case "${1:-}" in
+    "")        steps=($(_steps)) ;;
+    "--steps") shift; [[ "${#}" -eq 0 ]] || steps=($(_filtered_steps "${@}")) ;;
+    *)         _exit ;;
+  esac
+
+  [[ "${#steps[@]}" -eq 0 ]] && _exit
+  "_${action}" "${steps[@]}"
+}
+
+UNSAFE=false
+
+run "${@-}"

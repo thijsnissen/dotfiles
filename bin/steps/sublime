@@ -1,0 +1,15 @@
+# Sublime Text
+
+load() {
+  if verify_executable "Sublime Text"; then
+    killall -q "sublime_text" || true
+
+    local sublime_root="${HOME}/Library/Application Support/Sublime Text/Packages/User"
+
+    step "Create symlinks."
+    symlink "${ROOT}/sublime/Light_Lite.tmTheme" "${sublime_root}/Light_Lite.tmTheme"
+    symlink "${ROOT}/sublime/Package Control.sublime-settings" "${sublime_root}/Package Control.sublime-settings"
+    symlink "${ROOT}/sublime/Preferences.sublime-settings" "${sublime_root}/Preferences.sublime-settings"
+    success "Create symlinks."
+  fi
+}

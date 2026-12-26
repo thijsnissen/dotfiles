@@ -1,0 +1,13 @@
+# Proton Drive
+
+load() {
+  verify_executable "Proton Drive"
+
+  step "Login to Proton Drive."
+  warn "Before continuing, please make sure you are logged in to the Proton Drive desktop app and the /dotfiles directory is made available offline."
+  open -a "Proton Drive"
+  confirm "Continue"
+
+  step "Locating Proton Drive folder."
+  verify_drive
+}

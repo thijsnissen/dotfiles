@@ -1,0 +1,7 @@
+# GitHub
+
+load() {
+  step "Create symlinks."
+  symlink "${ROOT}/git/gitconfig" "${HOME}/.gitconfig"
+  success "Create symlinks."
+}

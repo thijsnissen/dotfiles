@@ -1,0 +1,126 @@
+# ============================================================
+# battery
+# ============================================================
+# Low power mode on battery only
+sudo pmset -b lowpowermode 1
+sudo pmset -c lowpowermode 0
+
+# ============================================================
+# com.apple.desktopservices
+# ============================================================
+
+# Avoid .DS_Store files on network volumes
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+
+# ============================================================
+# com.apple.dock
+# ============================================================
+
+# Automatically hide the dock
+defaults write com.apple.dock autohide -bool true
+
+# Don't rearrange Spaces based on recent use
+defaults write com.apple.dock mru-spaces -bool false
+
+# Remove all default app icons from the Dock
+defaults write com.apple.dock persistent-apps -array ""
+
+# Don't make Dock icons of hidden applications translucent
+defaults write com.apple.dock showhidden -bool false
+
+# Hide process indicator dots for open apps
+defaults write com.apple.dock show-process-indicators -bool false
+
+# Set Dock icon size to maximum size
+defaults write com.apple.dock tilesize -int 128
+
+# Add Desktop folder to right side of Dock (only if not already present)
+if ! defaults read com.apple.dock persistent-others 2>/dev/null | grep -q "${HOME}/Desktop"; then
+  defaults write com.apple.dock persistent-others -array-add \
+    "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>${HOME}/Desktop</string><key>_CFURLStringType</key><integer>0</integer></dict></dict><key>tile-type</key><string>directory-tile</string></dict>"
+fi
+
+# Add Downloads folder to right side of Dock (only if not already present)
+if ! defaults read com.apple.dock persistent-others 2>/dev/null | grep -q "${HOME}/Downloads"; then
+  defaults write com.apple.dock persistent-others -array-add \
+    "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>${HOME}/Downloads</string><key>_CFURLStringType</key><integer>0</integer></dict></dict><key>tile-type</key><string>directory-tile</string></dict>"
+fi
+
+# ============================================================
+# com.apple.finder
+# ============================================================
+
+# Disable the warning when changing a file extension
+defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
+
+# Search current folder by default in Finder
+defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
+
+# Use list view in all Finder windows by default
+defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+
+# Show path bar in the bottom of the Finder windows
+defaults write com.apple.finder ShowPathbar -bool true
+
+# ============================================================
+# com.apple.screensaver
+# ============================================================
+
+# Require password immediately after sleep or screen saver begins
+sysadminctl -screenLock immediate -password -
+sysadminctl -screenLock status
+
+# ============================================================
+# NSGlobalDomain
+# ============================================================
+
+# Show all filename extensions in Finder
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+
+# Disable automatic capitalization
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
+
+# Disable smart dashes
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+
+# Disable automatic period substitution
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
+
+# Disable smart quotes
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+
+# Disable spelling autocorrect
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+
+# Expand save panel by default
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+
+# ============================================================
+# Hidden folders
+# ============================================================
+
+# Show ~/Library folder
+chflags nohidden ~/Library
+
+# Show /Users folder
+chflags nohidden /Users
+
+# ============================================================
+# Wallpaper
+# ============================================================
+
+/usr/bin/osascript - "${ROOT}/macos/background-macos.jpg" <<'EOF'
+on run argv
+  tell application "System Events"
+    set picture of every desktop to POSIX file (item 1 of argv)
+  end tell
+end run
+EOF
+
+# ============================================================
+# Load changes
+# ============================================================
+
+killall Dock
+killall Finder

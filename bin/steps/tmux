@@ -1,0 +1,7 @@
+# Tmux
+
+load() {
+  step "Create symlinks."
+  symlink "${ROOT}/tmux/tmux.conf" "${HOME}/.tmux.conf"
+  success "Create symlinks."
+}

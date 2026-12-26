@@ -1,0 +1,15 @@
+.idea/
+.DS_Store
+*.env*
+!.env.example
+auth.json
+.npmrc
+.pypirc
+**/agent/sessions/
+
+# Private Proton Drive files
+/cyberduck/Bookmarks
+*.cyberducklicense
+/idea/**/dataSources*.xml
+/safari/Bookmarks.xml
+/stats/Stats.plist

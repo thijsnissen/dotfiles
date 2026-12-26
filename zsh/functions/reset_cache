@@ -1,0 +1,13 @@
+# Delete one or all completion caches created by cache_command.
+
+reset_cache() {
+  local cache_location="${HOME}/.cache"
+  if [[ -n "${1}" ]]; then
+    local cache_file="${cache_location}/completion_${1}.cache"
+    rm -f "${cache_file}"
+    echo "Cache file for '${1}' deleted."
+  else
+    rm -f "${cache_location}"/completion_*.cache
+    echo "All cache files deleted."
+  fi
+}

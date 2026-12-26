@@ -1,0 +1,90 @@
+# add newline at the specified points in files
+add_newline() {
+  _add_newline_info() {
+    echo "ℹ️ Usage: add_newline <file|.> \"search_string\" [-n num_newlines] [--append]"
+  }
+
+  _add_newline_parse_args() {
+    [[ "${#}" -lt 2 ]] && { _add_newline_info; return 1; }
+
+    target="${1}"
+    search="${2}"
+    newlines=1
+    prepend=true
+
+    shift 2
+    while [[ "${#}" -gt 0 ]]; do
+      case "${1}" in
+        -n|--newlines) newlines="${2}"; shift 2 ;;
+        --append) prepend=false; shift ;;
+        --prepend) prepend=true; shift ;;
+        *) _add_newline_info; return 1 ;;
+      esac
+    done
+  }
+
+  _add_newline_prepare() {
+    local nls="" i
+
+    for ((i=1; i<=newlines; i++)); do
+      nls="${nls}\\n"
+    done
+
+    # Escape special regex characters in the search string
+    escaped=$(printf '%s' "${search}" | perl -pe 's/([\\\/\^\$\*\+\?\.\(\)\[\]\{\}\|])/\\$1/g')
+    if [[ "${prepend}" == true ]]; then
+      replacement="${nls}${escaped}"
+    else
+      replacement="${escaped}${nls}"
+    fi
+  }
+
+  _add_newline_find() {
+    if [[ "${target}" == "." ]]; then
+      targets=("${(@f)$(find . -type f)}")
+      return 0
+    elif [[ -f "${target}" ]]; then
+      targets=("${target}")
+      return 0
+    else
+      echo "📭 No matching file found for '${target}'"
+      return 1
+    fi
+  }
+
+  _add_newline_confirm() {
+    local r
+
+    printf "%s\n" "${targets[@]}" | sort
+    read "r?⚠️ Are you sure? (Y/n) "
+
+    if [[ ! "${r}" =~ ^[Yy]$ ]]; then
+      echo "❌ Aborted"
+      return 1
+    fi
+  }
+
+  _add_newline_process() {
+    local file
+
+    for file in "${targets[@]}"; do
+      perl -i -pe "s/${escaped}/${replacement}/g" "${file}"
+    done
+
+    echo "✅ Done"
+  }
+
+  local target search newlines prepend escaped replacement
+  local -a targets
+
+  {
+    _add_newline_parse_args "${@}" &&
+      _add_newline_prepare &&
+      _add_newline_find &&
+      _add_newline_confirm &&
+      _add_newline_process
+  } always {
+    unfunction _add_newline_info _add_newline_parse_args _add_newline_prepare \
+      _add_newline_find _add_newline_confirm _add_newline_process
+  }
+}

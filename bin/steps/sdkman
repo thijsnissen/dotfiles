@@ -1,0 +1,81 @@
+# SDKMAN!
+
+_get_versions() {
+  local candidate="${1}"
+  local versions="$(echo "${candidate}" | tr '[:lower:]' '[:upper:]')_VERSIONS[@]"
+
+  echo "${!versions:-$(sdk_get_version "${candidate}")}"
+}
+
+_installed_versions() {
+  local candidate="${1}"
+
+  ls "${HOME}/.sdkman/candidates/${candidate}/" | grep -vx current
+}
+
+_install_candidate() {
+  local candidate="${1}"
+  local version
+
+  for version in $(_get_versions "${candidate}"); do
+    sdk install "${candidate}" "${version}"
+  done
+}
+
+_cleanup_candidate() {
+  local candidate="${1}"
+  local versions="$(_get_versions "${candidate}")"
+  local version
+
+  for version in $(_installed_versions "${candidate}"); do
+    [[ " ${versions} " == *" ${version} "* ]] || sdk uninstall "${candidate}" "${version}"
+  done
+}
+
+_install_candidates() {
+  local candidate
+
+  sdk update
+
+  # Disable the "set as default" prompt
+  perl -i -pe 's/sdkman_auto_answer=false/sdkman_auto_answer=true/' "${HOME}/.sdkman/etc/config"
+
+  for candidate in "${CANDIDATES[@]}"; do
+    _install_candidate "${candidate}"
+    _cleanup_candidate "${candidate}"
+  done
+
+  # Enable the "set as default" prompt
+  perl -i -pe 's/sdkman_auto_answer=true/sdkman_auto_answer=false/' "${HOME}/.sdkman/etc/config"
+}
+
+sdk_get_version() {
+  local candidate="${1}"
+  local regex="${2:-[0-9]+\.[0-9]+(\.[0-9]+)?([[:space:]]|$)}"
+
+  # Whitespace is used to exclude versions with a postfix like -rc1.
+  sdk list "${candidate}" | grep -oE "${regex}" | sort -Vr | head -1 | xargs
+}
+
+load() {
+  set +eu
+
+  step "Install SDKMAN!."
+  [[ -f "${HOME}/.sdkman/bin/sdkman-init.sh" ]] || /bin/bash -c "$(curl -fsSL https://get.sdkman.io)"
+  source "${HOME}/.sdkman/bin/sdkman-init.sh"
+  success "Install SDKMAN!."
+
+  if verify_executable "sdk"; then
+    step "Selfupdate SDKMAN!."
+    sdk selfupdate force
+    source "${HOME}/.sdkman/bin/sdkman-init.sh"
+    success "Selfupdate SDKMAN!."
+
+    step "Load candidates."
+    source "${ROOT}/sdkman/candidates"
+    _install_candidates
+    success "Load candidates."
+  fi
+
+  set -eu
+}
