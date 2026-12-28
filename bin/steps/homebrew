@@ -24,7 +24,7 @@ load() {
     step "Load packages from Brewfile."
     brew update
     brew upgrade --greedy
-    brew bundle --file="${ROOT}/homebrew/Brewfile"
+    brew bundle --verbose --file="${ROOT}/homebrew/Brewfile"
     success "Load packages from Brewfile."
   fi
 }

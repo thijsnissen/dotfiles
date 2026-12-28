@@ -61,7 +61,7 @@ load() {
   set +eu
 
   step "Install SDKMAN!."
-  [[ -f "${HOME}/.sdkman/bin/sdkman-init.sh" ]] || /bin/bash -c "$(curl -fsSL https://get.sdkman.io)"
+  [[ -f "${HOME}/.sdkman/bin/sdkman-init.sh" ]] || /bin/zsh -c "$(curl -fsSL https://get.sdkman.io)"
   source "${HOME}/.sdkman/bin/sdkman-init.sh"
   success "Install SDKMAN!."
 

@@ -4,17 +4,33 @@ load() {
   step "Install Safari browser extensions."
   log "Proton Pass: https://apps.apple.com/nl/app/proton-pass-for-safari/id6502835663"
   log "uBlock Origin Light: https://apps.apple.com/us/app/ublock-origin-lite/id6745342698"
-  log "Standaard filtermodus > Optimaal and Filterlijsten > EasyList/uBO – Cookie Notices"
+  log "Standard filtermode > Optimal"
+  log "Filterlists > EasyList/uBO – Cookie Notices"
 
   newline
 
   step "macOS settings."
-  log "Set the resolution of the build-in screen to 'More space'."
-  log "Disable Apple Intelligence and Siri."
+  log "Set the resolution of the build-in screen to 'More space'"
+  log "Disable Apple Intelligence"
+  log "Disable Siri"
+  log "Disable iCloud"
+  log "Remove Spotlight menubar icon"
   log "Remove CMD + Space hotkey from Spotlight"
-  log "Enable Firewall and FileVault."
-  log "Verify privacy/location settings."
-  log "Set battery charge limit to 80%."
+  log "Enable FileVault (save Recovery Key)"
+  log "Verify privacy/location settings"
+  log "Set battery charge limit to 80%"
+  log "Enable battery percentage in menubar icon"
+  log "Keep Privacy & Security > Location Services > System Services > Find My Mac enabled"
+  log "Keep Privacy & Security > Location Services > System Services > Setting Time Zone enabled"
+  log "Disable all other services under Privacy & Security > Location Services"
+  log "Enable Privacy & Security > Location Services > System Services > Show location icon in menu bar when System Services request your location"
+
+  newline
+
+  step "Safari settings."
+  log "Disable all AutoFill > AutoFill web forms options"
+  log "Enable Advanced > Use advanced tracking and fingerprinting protection > in all browsing"
+  log "Enable Advanced > Show features for web developers"
 
   newline
 
@@ -22,7 +38,14 @@ load() {
   log "Install Coffee extension: https://www.raycast.com/mooxl/coffee"
   log "Appoint CMD + Space hotkey to Raycast."
   log "Set window manager padding to 16px"
-  log "Disable Advanced > Favicon Provider and Clipboard History > Show visual information for links"
+  log "Disable Advanced > Favicon Provider"
+  log "Disable Clipboard History > Show visual information for links"
+  log "Disable Clipboard History > Text Recognition"
+
+  newline
+
+  step "Proton Pass settings."
+  log "Enable Proton Pass SSH Agent"
 
   newline
 
