@@ -40,7 +40,7 @@ load() {
   set +u
 
   step "Install or update NVM."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh)"
+  PROFILE=/dev/null /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh)"
   export NVM_DIR="${HOME}/.nvm"
   [[ -s "${NVM_DIR}/nvm.sh" ]] && source "${NVM_DIR}/nvm.sh"
   success "Install or update NVM."

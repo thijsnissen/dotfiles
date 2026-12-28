@@ -1,9 +1,19 @@
 # ============================================================
-# battery
+# Power management
 # ============================================================
 # Low power mode on battery only
 sudo pmset -b lowpowermode 1
 sudo pmset -c lowpowermode 0
+
+# Turn the display off after 5 minutes on battery and AC
+sudo pmset -a displaysleep 5
+
+# ============================================================
+# Firewall
+# ============================================================
+
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on
 
 # ============================================================
 # com.apple.desktopservices
@@ -30,6 +40,9 @@ defaults write com.apple.dock showhidden -bool false
 
 # Hide process indicator dots for open apps
 defaults write com.apple.dock show-process-indicators -bool false
+
+# Show recently used apps in a separate section of the Dock
+defaults write com.apple.dock "show-recents" -bool "false"
 
 # Set Dock icon size to maximum size
 defaults write com.apple.dock tilesize -int 128
@@ -63,6 +76,13 @@ defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 defaults write com.apple.finder ShowPathbar -bool true
 
 # ============================================================
+# com.apple.Safari
+# ============================================================
+
+# Show full URL
+defaults write com.apple.Safari "ShowFullURLInSmartSearchField" -bool "true"
+
+# ============================================================
 # com.apple.screensaver
 # ============================================================
 
@@ -73,6 +93,10 @@ sysadminctl -screenLock status
 # ============================================================
 # NSGlobalDomain
 # ============================================================
+
+# Fast key repeat with a short initial delay
+defaults write -g KeyRepeat -int 2
+defaults write -g InitialKeyRepeat -int 15
 
 # Show all filename extensions in Finder
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true

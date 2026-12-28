@@ -1,0 +1,107 @@
+<application>
+    <component name="ToolWindowLayout"><![CDATA[{
+  "layouts": {
+    "Custom": {
+      "v2": [
+        {
+          "id": "Structure",
+          "order": 0,
+          "weight": 0.25,
+          "isSplit": true
+        },
+        {
+          "id": "air.threads",
+          "order": 1,
+          "weight": 0.33035713
+        },
+        {
+          "id": "Commit",
+          "order": 2,
+          "weight": 0.25
+        },
+        {
+          "id": "Database.Output",
+          "anchor": "BOTTOM"
+        },
+        {
+          "id": "Version Control",
+          "order": 0,
+          "anchor": "BOTTOM"
+        },
+        {
+          "id": "Problems",
+          "order": 1,
+          "anchor": "BOTTOM"
+        },
+        {
+          "id": "Problems View",
+          "order": 2,
+          "anchor": "BOTTOM"
+        },
+        {
+          "id": "Terminal",
+          "order": 3,
+          "anchor": "BOTTOM"
+        },
+        {
+          "id": "Services",
+          "order": 4,
+          "anchor": "BOTTOM"
+        },
+        {
+          "id": "Find",
+          "order": 5,
+          "anchor": "BOTTOM",
+          "weight": 0.3305
+        },
+        {
+          "id": "Notifications",
+          "order": 0,
+          "anchor": "RIGHT",
+          "contentUiType": "COMBO",
+          "weight": 0.25
+        },
+        {
+          "id": "AIAssistant",
+          "order": 1,
+          "anchor": "RIGHT",
+          "weight": 0.25
+        },
+        {
+          "id": "Database",
+          "order": 2,
+          "anchor": "RIGHT",
+          "weight": 0.33035713
+        },
+        {
+          "id": "Gradle",
+          "order": 3,
+          "anchor": "RIGHT",
+          "weight": 0.25
+        },
+        {
+          "id": "Maven",
+          "order": 4,
+          "anchor": "RIGHT",
+          "weight": 0.25
+        },
+        {
+          "id": "Project",
+          "order": 5,
+          "anchor": "RIGHT",
+          "contentUiType": "COMBO",
+          "isActiveOnStart": true,
+          "isVisible": true,
+          "weight": 0.33035713
+        }
+      ],
+      "unifiedWeights": {
+        "top": 0.33,
+        "left": 0.33035713,
+        "bottom": 0.3305,
+        "right": 0.33035713
+      }
+    }
+  }
+}]]></component>
+</application>

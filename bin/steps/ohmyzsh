@@ -3,7 +3,7 @@
 load() {
   step "Install Oh My Zsh."
   [[ -d "${HOME}/.oh-my-zsh" ]] || \
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
   success "Install Oh My Zsh."
 
   step "Create symlinks."
