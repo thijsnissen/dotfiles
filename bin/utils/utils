@@ -81,3 +81,24 @@ symlink() {
     ln -sfn "${source}" "${target}"
   fi
 }
+
+verify_copy() {
+  local source="${1}" target="${2}"
+
+  if [[ ! -f "${source}" || -L "${target}" || ( -e "${target}" && ! -f "${target}" ) ]]; then
+    error "${source} cannot be copied to ${target}."
+  elif [[ -f "${target}" ]]; then
+    confirm "Overwrite ${target}"
+  else
+    success "${source} can be copied to ${target}."
+  fi
+}
+
+copy() {
+  local source="${1}" target="${2}"
+
+  if verify_copy "${source}" "${target}"; then
+    mkdir -p -- "$(dirname -- "${target}")"
+    cp -- "${source}" "${target}"
+  fi
+}
