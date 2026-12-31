@@ -35,16 +35,16 @@ confirm() {
 }
 
 verify_drive() {
-  verify_executable "Proton Drive"
-  local -a matches=("${HOME}"/Library/CloudStorage/ProtonDrive-*-folder)
-  local proton_dir="${matches[0]}"
+  verify_executable "OneDrive"
+  local -a matches=("${HOME}"/Library/CloudStorage/OneDrive-*)
+  local one_drive_dir="${matches[0]}"
 
-  if [[ -d "${proton_dir}" ]]; then
-    DRIVE_FOLDER="${proton_dir}"
+  if [[ -d "${one_drive_dir}" ]]; then
+    DRIVE_FOLDER="${one_drive_dir}"
 
-    success "Successfully located Proton Drive folder."
+    success "Successfully located OneDrive folder."
   else
-    error "Failed to locate Proton Drive folder."
+    error "Failed to locate OneDrive folder."
   fi
 }
 

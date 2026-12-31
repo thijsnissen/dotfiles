@@ -10,9 +10,14 @@ load() {
     if [[ -d "${idea_configuration}" ]]; then
       killall -q "idea" || true
 
+      step "Work configuration."
+      source "${DRIVE_FOLDER}/dotfiles/steps/idea"
+      _load_idea
+      success "Work configuration."
+
       step "Create symlinks."
-      symlink "${DRIVE_FOLDER}/dotfiles/idea/dataSources.xml" "${idea_configuration}/options/dataSources.xml"
-      symlink "${DRIVE_FOLDER}/dotfiles/idea/dataSources.local.xml" "${idea_configuration}/options/dataSources.local.xml"
+      symlink "${HOME}/.work/dataSources.xml" "${idea_configuration}/options/dataSources.xml"
+      symlink "${HOME}/.work/dataSources.local.xml" "${idea_configuration}/options/dataSources.local.xml"
       symlink "${ROOT}/idea/codestyles/Default.xml" "${idea_configuration}/codestyles/Default.xml"
       symlink "${ROOT}/idea/colors/Light_Lite.icls" "${idea_configuration}/colors/Light_Lite.icls"
       symlink "${ROOT}/idea/keymaps/custom.xml" "${idea_configuration}/keymaps/custom.xml"
@@ -37,5 +42,14 @@ load() {
     else
       error "Unable to locate configuration directory."
     fi
+  fi
+}
+
+save() {
+  if verify_drive; then
+    step "Work configuration."
+    source "${DRIVE_FOLDER}/dotfiles/steps/idea"
+    _save_idea
+    success "Work configuration."
   fi
 }

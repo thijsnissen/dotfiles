@@ -1,7 +1,7 @@
 # k9s
 
 load() {
-  if verify_executable "k9s"; then
+  if verify_drive && verify_executable "k9s"; then
     local k9s_root="${HOME}/Library/Application Support/k9s"
 
     step "Create symlinks."
@@ -12,5 +12,10 @@ load() {
     symlink "${ROOT}/k9s/skins/test-logo.yaml" "${k9s_root}/skins/test-logo.yaml"
     symlink "${ROOT}/k9s/config.yaml" "${k9s_root}/config.yaml"
     success "Create symlinks."
+
+    step "Work configuration."
+    source "${DRIVE_FOLDER}/dotfiles/steps/k9s"
+    _load_k9s
+    success "Work configuration."
   fi
 }

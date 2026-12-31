@@ -8,7 +8,7 @@ set -euo pipefail
 # because later steps depend on their output.
 readonly STEPS=(
   "homebrew|Homebrew|Dependencies defined in Brewfile."
-  "drive|Proton Drive|Cloud storage configuration."
+  "drive|OneDrive|Cloud storage configuration."
   "cyberduck|Cyberduck|SFTP bookmarks."
   "filesystem|Filesystem|Filesystem structure, defaults and preferences."
   "github|GitHub|Global git configuration."

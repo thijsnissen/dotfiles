@@ -1,11 +1,24 @@
 # Filesystem
 
 load() {
-  step "Create dev directory."
-  mkdir -p "${HOME}/dev"
-  success "Create dev directory."
+  if verify_drive; then
+    step "Create directories."
+    mkdir -p "${HOME}/dev"
+    mkdir -p "${HOME}/.ssh"
+    success "Create directories."
 
-  step "Load macOS defaults."
-  source "${ROOT}/macos/defaults"
-  success "Load macOS defaults."
+    step "Load macOS defaults."
+    source "${ROOT}/macos/defaults"
+    success "Load macOS defaults."
+
+    step "Generate SSH keys."
+    [[ -f "${HOME}/.ssh/signingkey" ]] || ssh-keygen -t ed25519 -f "${HOME}/.ssh/signingkey" -N "" -C ""
+    [[ -f "${HOME}/.ssh/id_ed25519" ]] || ssh-keygen -t ed25519 -f "${HOME}/.ssh/id_ed25519" -N "" -C ""
+    success "Generate SSH keys."
+
+    step "Work configuration."
+    source "${DRIVE_FOLDER}/dotfiles/steps/filesystem"
+    _load_filesystem
+    success "Work configuration."
+  fi
 }

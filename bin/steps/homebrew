@@ -15,6 +15,7 @@ load() {
 
   if verify_executable "brew"; then
     step "Trust formulas."
+    brew trust --formula azure/kubelogin/kubelogin
     brew trust --formula jundot/omlx/omlx
     brew trust --formula superradcompany/tap/microsandbox
     success "Trust formulas."
