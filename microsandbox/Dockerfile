@@ -5,7 +5,8 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 RUN export DEBIAN_FRONTEND=noninteractive; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-      ca-certificates chromium curl fd-find git libnss3-tools perl ripgrep unzip zip zsh; \
+      ca-certificates chromium curl docker-cli docker-compose docker.io fd-find git \
+      libnss3-tools perl ripgrep unzip zip zsh; \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN --mount=type=bind,source=.,target=/root/.dotfiles,ro \

@@ -52,6 +52,7 @@ scripts:
       [[ ! -L "$jdk" && -x "$jdk/bin/keytool" ]] || continue
       JAVA_HOME="$jdk" sh /usr/local/bin/msb-trust.sh java
     done
+    service docker start
     exec zsh -l
 
 network:
@@ -63,11 +64,15 @@ network:
     - "registry.npmjs.org:tcp:443"
     - "repo1.maven.org:tcp:443"
     - "repo.maven.apache.org:tcp:443"
+    - "repo.scala-sbt.org:tcp:443"
+    - "repo.typesafe.com:tcp:443"
     - "plugins.gradle.org:tcp:443"
     - "plugins-artifacts.gradle.org:tcp:443"
     - "services.gradle.org:tcp:443"
     - "github.com:tcp:443"
     - "release-assets.githubusercontent.com:tcp:443"
+    - "registry-1.docker.io:tcp:443"
+    - "auth.docker.io:tcp:443"
 
 secrets:
   OPENAI_ACCESS_TOKEN:
