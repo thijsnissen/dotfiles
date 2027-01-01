@@ -1,0 +1,9 @@
+# Raycast
+
+load() {
+  if verify_executable "Raycast"; then
+    step "Install Raycast extensions."
+    open "raycast://extensions/mooxl/coffee"
+    success "Install Raycast extensions."
+  fi
+}

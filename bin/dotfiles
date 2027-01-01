@@ -19,6 +19,7 @@ readonly STEPS=(
   "ohmyzsh|Oh My Zsh|Zsh configuration and plugins."
   "omlx|oMLX|Download local MLX models from Hugging Face."
   "pi|Pi|Pi coding harness configuration."
+  "raycast|Raycast|Raycast extensions setup."
   "safari|Safari|Bookmarks and reading list."
   "sdkman|SDKMAN!|Software Development Kit configuration."
   "stats|Stats|System monitor configuration."

@@ -1,0 +1,16 @@
+dotfiles_update_reminder() {
+  zmodload zsh/datetime
+
+  local stamp="${DOTFILES}/../.tmp/last-update"
+  local last=0
+
+  if [[ -r "${stamp}" ]]; then
+    read -r last < "${stamp}"
+  fi
+
+  if [[ -t 0 ]] && (( EPOCHSECONDS - last >= 7 * 86400 )); then
+    mkdir -p "${stamp:h}" &&
+      dotfiles load --steps homebrew sdkman nvm &&
+      print -r -- "${EPOCHSECONDS}" >| "${stamp}"
+  fi
+}

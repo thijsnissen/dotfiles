@@ -1,9 +1,7 @@
 # What's next?
 
 load() {
-  step "Install Safari browser extensions."
-  log "Proton Pass: https://apps.apple.com/nl/app/proton-pass-for-safari/id6502835663"
-  log "uBlock Origin Light: https://apps.apple.com/us/app/ublock-origin-lite/id6745342698"
+  step "Configure Safari extensions."
   log "Standard filtermode > Optimal"
   log "Filterlists > EasyList/uBO – Cookie Notices"
 
@@ -35,7 +33,6 @@ load() {
   newline
 
   step "Raycast settings."
-  log "Install Coffee extension: https://www.raycast.com/mooxl/coffee"
   log "Appoint CMD + Space hotkey to Raycast."
   log "Set window manager padding to 16px"
   log "Disable Advanced > Favicon Provider"
@@ -49,8 +46,7 @@ load() {
 
   newline
 
-  step "Install Logic Pro."
-  log "Logic Pro: https://apps.apple.com/nl/app/logic-pro/id634148309"
+  step "Install Logic Pro plugins and audio drivers."
   log "RME Fireface UFX II DriverKit driver: https://rme-audio.de/rme-macos.html"
   log "ValhallaPlate: https://valhalladsp.com/my-account/"
   log "ValhallaRoom: https://valhalladsp.com/my-account/"
