@@ -4,6 +4,11 @@ load() {
   local plugin
 
   if verify_drive && verify_executable "IntelliJ IDEA"; then
+    step "Open IntelliJ IDEA."
+    warn "Before continuing, please make sure the IntelliJ IDEA configuration directory has been created."
+    open -a "IntelliJ IDEA"
+    confirm "Continue"
+
     local -a configurations=("${HOME}/Library/Application Support/JetBrains"/IntelliJIdea*)
     local idea_configuration="${configurations[${#configurations[@]}-1]}"
 
