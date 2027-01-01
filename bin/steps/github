@@ -1,7 +1,14 @@
 # GitHub
 
 load() {
-  step "Create symlinks."
-  symlink "${ROOT}/git/gitconfig" "${HOME}/.gitconfig"
-  success "Create symlinks."
+  if verify_drive; then
+    step "Create symlinks."
+    symlink "${ROOT}/git/gitconfig" "${HOME}/.gitconfig"
+    success "Create symlinks."
+
+    step "Work configuration."
+    source "${DRIVE_FOLDER}/dotfiles/steps/github"
+    _load_github
+    success "Work configuration."
+  fi
 }

@@ -17,6 +17,13 @@ RUN --mount=type=bind,source=.,target=/root/.dotfiles,ro \
 RUN source "${HOME}/.nvm/nvm.sh"; \
     npm install -g @earendil-works/pi-coding-agent
 
+RUN mkdir -p "${HOME}/.sbt"; \
+    for suffix in jfrog new new-artifactory; do \
+      ln -s "${HOME}/.sbt/.artifactory-credentials" "${HOME}/.sbt/.artifactory-credentials-${suffix}"; \
+    done
+
+RUN echo "alias wsbt='WARNINGS_AS_ERRORS=true sbt'" >> "${HOME}/.zshrc"
+
 ENV JAVA_HOME=/root/.sdkman/candidates/java/current
 ENV WEB_BROWSE_BROWSER_BIN=/usr/bin/chromium
 

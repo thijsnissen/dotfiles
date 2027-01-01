@@ -34,6 +34,8 @@ autoload -Uz ${DOTFILES}/functions/*(N:t)
 [[ -s "${NVM_DIR}/nvm.sh" ]] && source "${NVM_DIR}/nvm.sh"
 [[ -s "${NVM_DIR}/bash_completion" ]] && source "${NVM_DIR}/bash_completion"
 
+[[ -f "${HOME}/.work/.zsh" ]] && source "${HOME}/.work/.zsh"
+
 source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 

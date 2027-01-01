@@ -10,6 +10,7 @@ workdir: "${SB_WORKDIR}"
 env:
   OMLX_BASE_URL: "http://host.microsandbox.internal:8000/v1"
   COLORTERM: "truecolor"
+  JAVA_TOOL_OPTIONS: "-Dsun.net.inetaddr.ttl=0"
 
 mounts:
   # Allow worktree edits while keeping Git metadata read-only.
@@ -33,14 +34,35 @@ patches:
       path: "/root/.pi/agent/auth.json"
       mode: "0600"
       replace: true
-      # Far-future expiry so guest Pi never refreshes. Token rotation is handled in `sb`.
       content: |
         {
-          "openai": {
+          "github-copilot": {
             "type": "oauth",
-            "access": "MSB_OPENAI_ACCESS_TOKEN",
-            "refresh": "",
-            "expires": 99999999999999
+            "refresh": "MSB_GH_COPILOT_OAUTH",
+            "access": "",
+            "expires": 0
+          }
+        }
+  - text:
+      path: "/root/.sbt/.artifactory-credentials"
+      mode: "0600"
+      replace: true
+      content: |
+        realm=${ARTIFACTORY_REALM}
+        host=${ARTIFACTORY_HOST}
+        user=MSB_ARTIFACTORY_USER
+        password=MSB_ARTIFACTORY_PASSWORD
+  - text:
+      path: "/root/.docker/config.json"
+      mode: "0600"
+      replace: true
+      # auth: base64 of "MSB_ARTIFACTORY_USER:MSB_ARTIFACTORY_PASSWORD"
+      content: |
+        {
+          "auths": {
+            "${ARTIFACTORY_HOST}": {
+              "auth": "TVNCX0FSVElGQUNUT1JZX1VTRVI6TVNCX0FSVElGQUNUT1JZX1BBU1NXT1JE"
+            }
           }
         }
 
@@ -59,7 +81,8 @@ network:
   allow:
     - "dns"
     - "host:tcp:8000"
-    - "api.openai.com:tcp:443"
+    - "api.github.com:tcp:443"
+    - "*.githubcopilot.com:tcp:443"
     - "pi.dev:tcp:443"
     - "registry.npmjs.org:tcp:443"
     - "repo1.maven.org:tcp:443"
@@ -73,13 +96,31 @@ network:
     - "release-assets.githubusercontent.com:tcp:443"
     - "registry-1.docker.io:tcp:443"
     - "auth.docker.io:tcp:443"
+    - "${ARTIFACTORY_HOST}:tcp:443"
+    - "${ARTIFACTORY_IP}:tcp"
+  dns:
+    nameservers:
+      - "${ARTIFACTORY_DNS_IP}"
 
 secrets:
-  OPENAI_ACCESS_TOKEN:
-    placeholder: "MSB_OPENAI_ACCESS_TOKEN"
+  GH_COPILOT_OAUTH:
+    placeholder: "MSB_GH_COPILOT_OAUTH"
     allow:
-      - "api.openai.com"
+      - "api.github.com"
     substitution:
-      headers: true
+      header_fields:
+        - "authorization"
+  ARTIFACTORY_USER:
+    placeholder: "MSB_ARTIFACTORY_USER"
+    allow:
+      - "${ARTIFACTORY_HOST}"
+    substitution:
+      header_fields:
+        - "authorization"
+  ARTIFACTORY_PASSWORD:
+    placeholder: "MSB_ARTIFACTORY_PASSWORD"
+    allow:
+      - "${ARTIFACTORY_HOST}"
+    substitution:
       header_fields:
         - "authorization"

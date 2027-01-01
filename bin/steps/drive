@@ -1,13 +1,13 @@
-# Proton Drive
+# OneDrive
 
 load() {
-  verify_executable "Proton Drive"
+  verify_executable "OneDrive"
 
-  step "Login to Proton Drive."
-  warn "Before continuing, please make sure you are logged in to the Proton Drive desktop app and the /dotfiles directory is made available offline."
-  open -a "Proton Drive"
+  step "Login to OneDrive."
+  warn "Before continuing, please make sure you are logged in to the OneDrive desktop app and the /dotfiles directory is made available offline."
+  open -a "OneDrive"
   confirm "Continue"
 
-  step "Locating Proton Drive folder."
+  step "Locating OneDrive folder."
   verify_drive
 }

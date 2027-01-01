@@ -9,7 +9,7 @@ My __.dotfiles__ along with shell scripts for [bootstrapping](init) and [maintai
 | Editors         | [Sublime Text](https://www.sublimetext.com), [IntelliJ IDEA](https://www.jetbrains.com/idea)                       |
 | Shell           | [iTerm2](https://iterm2.com), [Oh My Zsh](https://ohmyz.sh)                                                        |
 | Package Manager | [Homebrew](https://brew.sh)                                                                                        |
-| Cloud Storage   | [Proton Drive](https://proton.me/drive)                                                                            |
+| Cloud Storage   | [OneDrive](https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage)                                   |
 | JVM Toolchain   | [SDKMAN!](https://sdkman.io)                                                                                       |
 | Coding Harness  | [Pi](https://pi.dev/)                                                                                              |
 | Local AI        | [oMLX](https://github.com/jundot/omlx), [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) |
