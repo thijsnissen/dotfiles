@@ -2,8 +2,7 @@
 
 load() {
   if verify_drive; then
-    step "Install Safari browser extensions."
-    log "uBlock Origin Light: https://apps.apple.com/us/app/ublock-origin-lite/id6745342698"
+    step "Configure Safari extensions."
     log "Standard filtermode > Optimal"
     log "Filterlists > EasyList/uBO – Cookie Notices"
 
@@ -35,7 +34,6 @@ load() {
     newline
 
     step "Raycast settings."
-    log "Install Coffee extension: https://www.raycast.com/mooxl/coffee"
     log "Appoint CMD + Space hotkey to Raycast."
     log "Set window manager padding to 16px"
     log "Disable Advanced > Favicon Provider"

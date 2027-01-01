@@ -21,6 +21,8 @@ brew "k9s"
 brew "kubectx"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
+# Mac App Store command-line interface
+brew "mas"
 # AI agent toolkit
 brew "pi-coding-agent"
 # Terminal multiplexer
@@ -34,7 +36,7 @@ brew "zsh-syntax-highlighting"
 # A Kubernetes credential (exec) plugin implementing azure authentication
 brew "azure/kubelogin/kubelogin", trusted: true
 # LLM inference server optimized for Apple Silicon
-brew "jundot/omlx/omlx", trusted: true
+brew "jundot/omlx/omlx"
 # Spins up lightweight VMs in milliseconds from SDKs
 brew "superradcompany/tap/microsandbox", trusted: true
 # View, print, and comment on PDF documents
@@ -47,6 +49,7 @@ cask "bruno"
 cask "cyberduck"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
 # Java IDE by JetBrains
 cask "intellij-idea"
@@ -68,3 +71,10 @@ cask "stats"
 cask "sublime-text"
 # OpenVPN client with AppleScript support
 cask "viscosity"
+mas "Keynote", id: 361285480
+mas "Logic Pro", id: 634148309
+mas "Numbers", id: 361304891
+mas "Pages", id: 361309726
+mas "Proton Pass for Safari", id: 6502835663
+mas "Toggl Track", id: 1291898086
+mas "uBlock Origin Lite", id: 6745342698
